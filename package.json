@@ -1,0 +1,86 @@
+{
+  "name": "fahhh",
+  "displayName": "FAHHH – Test Failure Sound",
+  "description": "Plays a glorious \"FAAAAH\" scream whenever a test fails. Because suffering should be heard.",
+  "version": "0.0.1",
+  "publisher": "fahhh",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Testing",
+    "Other"
+  ],
+  "keywords": [
+    "test",
+    "sound",
+    "fail",
+    "funny",
+    "faaaah",
+    "scream"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "fahhh.testSound",
+        "title": "FAHHH: Play Test Sound"
+      },
+      {
+        "command": "fahhh.toggle",
+        "title": "FAHHH: Toggle On/Off"
+      }
+    ],
+    "configuration": {
+      "title": "FAHHH",
+      "properties": {
+        "fahhh.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable or disable the FAHHH sound on test failures."
+        },
+        "fahhh.customSoundPath": {
+          "type": "string",
+          "default": "",
+          "description": "Absolute path to a custom sound file. Leave empty to use the built-in FAHHH sound."
+        },
+        "fahhh.detectTaskFailures": {
+          "type": "boolean",
+          "default": true,
+          "description": "Play sound when VS Code tasks (e.g. test tasks) fail."
+        },
+        "fahhh.detectTerminalFailures": {
+          "type": "boolean",
+          "default": true,
+          "description": "Play sound when terminal commands fail (requires shell integration)."
+        },
+        "fahhh.onlyTestRelated": {
+          "type": "boolean",
+          "default": true,
+          "description": "Only react to test-related commands. When false, plays on ANY failure."
+        },
+        "fahhh.volume": {
+          "type": "number",
+          "default": 100,
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Volume level (0–100). Supported by mpv and ffplay players."
+        },
+        "fahhh.cooldownMs": {
+          "type": "number",
+          "default": 3000,
+          "minimum": 0,
+          "description": "Minimum milliseconds between consecutive FAHHH sounds."
+        }
+      }
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": ""
+  }
+}
